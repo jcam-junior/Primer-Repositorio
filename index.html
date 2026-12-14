@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Atención Primaria SaludCerca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de estado en tiempo real (Usabilidad: Visibilidad del estado) -->
+  <div class="barra-estado" role="status">
+    <span class="indicador-activo" aria-hidden="true"></span>
+    <strong>Centro Abierto Hoy:</strong> Atención presencial y teleconsulta disponibles · Tiempo estimado de espera: <strong>10 min</strong>
+  </div>
+
+  <!-- Navegación enfocada (Arquitectura: Navegación enfocada / Interacción: Consistencia) -->
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <a href="#inicio" class="logo">
+        <span class="logo-simbolo" aria-hidden="true">+</span>
+        <div>
+          <strong>SaludCerca</strong>
+          <small>Atención Primaria</small>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="menu-principal">
+          <li><a href="#perfiles">¿Cómo te ayudamos?</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#agendar">Agendar Cita</a></li>
+          <li><a href="#ayuda-directa" class="enlace-destacado">Llamar: 0800-123-456</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero principal (Diseño inclusivo: Prioriza el contenido) -->
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div class="hero-texto">
+          <span class="etiqueta-celeste">Acceso rápido y sin complicaciones</span>
+          <h1>Cuidamos tu salud preventiva, estés cerca o lejos</h1>
+          <p>
+            Reserva consultas médicas de control, vacunas, talleres de bienestar y exámenes rápidos en pocos pasos, por internet o por teléfono.
+          </p>
+          <div class="acciones-hero">
+            <a href="#agendar" class="btn btn-celeste">Reservar mi cita ahora</a>
+            <a href="tel:0800123456" class="btn btn-borde-negro">Prefiero llamar por teléfono</a>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos por necesidad (Diseño inclusivo: Opciones múltiples) -->
+        <aside class="panel-rapido" aria-label="Accesos directos">
+          <h2>Canales de atención</h2>
+          <ul class="lista-canales">
+            <li>
+              <strong>En el centro médico:</strong> Av. Principal 450 (Lunes a Sábado, 7:00 a 19:00)
+            </li>
+            <li>
+              <strong>Desde tu casa:</strong> Videollamada o llamada telefónica para zonas alejadas
+            </li>
+            <li>
+              <strong>Asistencia guiada:</strong> Línea directa para adultos mayores sin uso de internet
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Clasificación múltiple - Vista 1: Por Segmento de Usuario -->
+    <section id="perfiles" class="seccion">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <h2>Elige la opción pensada para ti</h2>
+          <p>Adaptamos nuestra atención según tu rutina, ubicación y comodidad.</p>
+        </div>
+
+        <div class="grid-tres">
+          <!-- Segmento 1 -->
+          <article class="tarjeta tarjeta-blanca">
+            <span class="numero-paso">01</span>
+            <h3>Vengo a chequeos frecuentes</h3>
+            <p>Renueva tus controles periódicos y exámenes de rutina sin repetir trámites largos.</p>
+            <a href="#agendar" class="enlace-accion">Agendar control periódico →</a>
+          </article>
+
+          <!-- Segmento 2 (Inclusivo: Considera la situación) -->
+          <article class="tarjeta tarjeta-celeste">
+            <span class="numero-paso">02</span>
+            <h3>Vivo lejos del centro</h3>
+            <p>Consulta horarios de brigadas móviles, realiza teleconsultas y confirma disponibilidad antes de viajar.</p>
+            <a href="#agendar" class="enlace-accion">Solicitar teleconsulta o ruta móvil →</a>
+          </article>
+
+          <!-- Segmento 3 (Inclusivo: Opciones múltiples / Simplicidad) -->
+          <article class="tarjeta tarjeta-blanca">
+            <span class="numero-paso">03</span>
+            <h3>Prefiero atención paso a paso</h3>
+            <p>Botones claros, letras grandes y ayuda directa de nuestro personal por teléfono para agendar por ti.</p>
+            <a href="tel:0800123456" class="enlace-accion">Pedir ayuda telefónica directa →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clasificación múltiple - Vista 2: Por Tipo de Servicio + Revelación Progresiva -->
+    <section id="servicios" class="seccion seccion-celeste-suave">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <h2>Nuestros servicios de salud</h2>
+          <p>Selecciona un servicio para ver requisitos y disponibilidad.</p>
+        </div>
+
+        <div class="grid-dos">
+          <!-- Servicio 1 -->
+          <article class="tarjeta-servicio">
+            <div class="servicio-encabezado">
+              <h3>Consultas médicas preventivas</h3>
+              <span class="estado-cupo">Cupos hoy</span>
+            </div>
+            <p>Evaluación general, control de presión arterial, glucosa y orientación médica personalizada.</p>
+            
+            <!-- Principio de Revelación (Progressive Disclosure) -->
+            <details class="revelacion">
+              <summary>Ver qué necesitas traer y horarios</summary>
+              <div class="revelacion-contenido">
+                <ul>
+                  <li><strong>Requisitos:</strong> Documento de identidad.</li>
+                  <li><strong>Modalidad:</strong> Presencial o por videollamada.</li>
+                  <li><strong>Duración:</strong> 20 minutos.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="tarjeta-servicio">
+            <div class="servicio-encabezado">
+              <h3>Campañas de vacunación</h3>
+              <span class="estado-cupo">Sin cita previa</span>
+            </div>
+            <p>Vacunas estacionales, refuerzos para adultos mayores y esquema preventivo familiar.</p>
+            
+            <details class="revelacion">
+              <summary>Ver vacunas disponibles y requisitos</summary>
+              <div class="revelacion-contenido">
+                <ul>
+                  <li><strong>Disponibles:</strong> Influenza, Neumococo, Tétanos y COVID-19.</li>
+                  <li><strong>Requisitos:</strong> Documento de identidad (no requiere ayuno).</li>
+                  <li><strong>Horario:</strong> 8:00 a 18:00 hrs.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="tarjeta-servicio">
+            <div class="servicio-encabezado">
+              <h3>Talleres de bienestar</h3>
+              <span class="estado-cupo">Inscripción abierta</span>
+            </div>
+            <p>Sesiones prácticas de alimentación saludable, movilidad articular y manejo del estrés.</p>
+            
+            <details class="revelacion">
+              <summary>Ver días y modalidades</summary>
+              <div class="revelacion-contenido">
+                <ul>
+                  <li><strong>Martes y Jueves:</strong> 10:00 hrs (Presencial en sala comunitaria).</li>
+                  <li><strong>Sábados:</strong> 11:00 hrs (Transmisión abierta por radio local y web).</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="tarjeta-servicio">
+            <div class="servicio-encabezado">
+              <h3>Diagnóstico rápido</h3>
+              <span class="estado-cupo">Resultados en 30 min</span>
+            </div>
+            <p>Pruebas rápidas de laboratorio, electrocardiograma básico y control visual o auditivo.</p>
+            
+            <details class="revelacion">
+              <summary>Ver preparación previa</summary>
+              <div class="revelacion-contenido">
+                <ul>
+                  <li><strong>Preparación:</strong> Solo perfil lipídico requiere 8 horas de ayuno.</li>
+                  <li><strong>Entrega:</strong> Impresa en el momento o enviada a tu teléfono.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario simple (Interacción: Simplicidad y Descubribilidad) -->
+    <section id="agendar" class="seccion">
+      <div class="contenedor contenedor-angosto">
+        <div class="caja-formulario">
+          <h2>Reserva tu atención en 4 pasos</h2>
+          <p>Completa estos datos básicos y te confirmaremos tu turno de inmediato.</p>
+
+          <form action="#" method="post" class="formulario-cita">
+            <div class="campo">
+              <label for="nombre">1. Tu nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: María Pérez" required>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">2. Teléfono de contacto</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ejemplo: 987 654 321" required>
+            </div>
+
+            <div class="campo">
+              <label for="servicio-select">3. ¿Qué servicio necesitas?</label>
+              <select id="servicio-select" name="servicio" required>
+                <option value="">Selecciona una opción...</option>
+                <option value="consulta">Consulta médica preventiva</option>
+                <option value="vacuna">Campaña de vacunación</option>
+                <option value="taller">Taller de bienestar</option>
+                <option value="diagnostico">Servicio de diagnóstico rápido</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="modalidad">4. ¿Cómo prefieres atenderte?</label>
+              <select id="modalidad" name="modalidad" required>
+                <option value="presencial">En el centro médico (Presencial)</option>
+                <option value="distancia">A distancia (Teleconsulta / Llamada)</option>
+                <option value="asistida">Quiero que me llamen para ayudarme a elegir horario</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-celeste btn-ancho-total">Confirmar solicitud de cita</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página consistente -->
+  <footer id="ayuda-directa" class="pie-pagina">
+    <div class="contenedor pie-contenido">
+      <div>
+        <strong>Centro de Atención Primaria SaludCerca</strong>
+        <p>Av. Principal 450 · Atención gratuita y accesible para toda la comunidad.</p>
+      </div>
+      <div class="pie-contacto">
+        <p><strong>Línea de ayuda directa:</strong> 0800-123-456</p>
+        <p>Horario telefónico: Lunes a Domingo de 7:00 a 20:00 hrs</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
